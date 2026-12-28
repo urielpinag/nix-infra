@@ -10,6 +10,12 @@
 
   ids.gids.nixbld = 350;
 
+  # Install/update Homebrew itself declaratively; packages stay user-managed via `brew`.
+  nix-homebrew = {
+    enable = true;
+    user = "ur";
+  };
+
   users.users.ur = {
     name = "ur";
     uid = 501;

@@ -14,6 +14,7 @@
     llm-agents.inputs.nixpkgs.follows = "nixpkgs";
     bookokrat.url = "github:bugzmanov/bookokrat";
     bookokrat.inputs.nixpkgs.follows = "nixpkgs";
+    nix-homebrew.url = "github:zhaofengli/nix-homebrew";
   };
 
   outputs =
@@ -23,6 +24,7 @@
       agenix,
       nix-darwin,
       home-manager,
+      nix-homebrew,
       ...
     }@inputs:
     let
@@ -83,6 +85,7 @@
           ./modules/darwin/default.nix
           agenix.darwinModules.default
           home-manager.darwinModules.home-manager
+          nix-homebrew.darwinModules.nix-homebrew
         ];
       };
     };
