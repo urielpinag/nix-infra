@@ -31,6 +31,7 @@
 
   programs.tmux = {
     enable = true;
+    package = config.shared.cli.tmux.package;
     extraConfig = config.shared.cli.tmux.config;
   };
 

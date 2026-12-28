@@ -28,6 +28,7 @@ in
 
     programs.tmux = {
       enable = true;
+      package = sharedCfg.package;
       extraConfig = sharedCfg.config;
     };
   };
