@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
   cfg = config.shared.cli.helix;
@@ -33,6 +38,8 @@ let
     pkgs.pyright
     pkgs.ruff
     pkgs.nil
+    pkgs.terraform-ls
+    pkgs.marksman
   ];
 
   configToml = ''
@@ -128,11 +135,16 @@ in
     shared.cli.helix = {
       configToml = configToml;
       languagesToml = languagesToml;
-      packages = [ pkgs.helix ]
-        ++ lib.optionals cfg.includeLsps lspPackages
-        ++ lib.optionals cfg.yaziIntegration ([
+      packages = [
+        pkgs.helix
+      ]
+      ++ lib.optionals cfg.includeLsps lspPackages
+      ++ lib.optionals cfg.yaziIntegration (
+        [
           pkgs.yazi
-        ] ++ lib.optional (!isDarwin) pkgs.wl-clipboard);
+        ]
+        ++ lib.optional (!isDarwin) pkgs.wl-clipboard
+      );
     };
   };
 }

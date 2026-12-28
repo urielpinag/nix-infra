@@ -27,6 +27,8 @@
 
   nix.settings.auto-optimise-store = true;
 
+  nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [ "terraform" ];
+
   nix.gc = {
     automatic = true;
     dates = "weekly";

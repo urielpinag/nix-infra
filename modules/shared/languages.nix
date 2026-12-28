@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   cfg = config.shared.languages;
 in
@@ -21,6 +26,7 @@ in
       nodejs
       typescript
       python3
+      uv
     ];
   };
 }
